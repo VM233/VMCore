@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.9 - 2026-12-07
+
+- Expose fresh pool-item acquisition for incremental prewarming without borrowing idle items.
+
 ## 1.1.8 - 2026-10-11
 
 - Retire the actual acquired item when fresh or pooled initialization fails,

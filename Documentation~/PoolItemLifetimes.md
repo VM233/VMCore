@@ -8,6 +8,11 @@ no rental when either prefix fails. Successful cleanup rethrows the original
 initialization exception. Independent cleanup failures preserve original object
 identity and ordering in PoolItemAcquisitionException, with actual Pool, Item and Phase.
 
+`GetNew` performs the same factory and fresh initialization as a `Get` on an
+empty pool, without reading or removing retained items. The caller owns the
+resulting lease and returns it normally. A reserve producer can therefore
+admit a single new item while consumers remain free to rent earlier idle items.
+
 ## Lease retirement and retained storage
 
 Return invokes OnReturn once, then the supplied actual retirement publisher,

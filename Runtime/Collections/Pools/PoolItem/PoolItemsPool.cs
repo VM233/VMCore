@@ -43,11 +43,12 @@ namespace VMFramework.Core.Pools
                 }
             }
 
-            item = CreateItem();
             isFreshlyCreated = true;
-
-            return item;
+            return GetNew();
         }
+
+        /// <summary>Acquires a newly created item without taking an existing lease from storage.</summary>
+        public TPoolItem GetNew() => CreateItem();
 
         public sealed override bool Return(TPoolItem item) => Return(item, null);
 
