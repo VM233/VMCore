@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.10 - 2026-12-10
+
+- Discover assemblies through Unity's active loading context in Unity 6.6 and later. Older Editors use their existing AppDomain APIs.
+
 ## 1.1.9 - 2026-12-07
 
 - Expose fresh pool-item acquisition for incremental prewarming without borrowing idle items.

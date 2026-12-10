@@ -94,7 +94,7 @@ namespace VMFramework.Core
         public static IEnumerable<Type> GetDerivedClasses(this Type baseType, bool includingSelf,
             bool includingGenericDefinition)
         {
-            return GetDerivedClasses(baseType, AppDomain.CurrentDomain.GetAssemblies(), includingSelf,
+            return GetDerivedClasses(baseType, AssemblyUtility.GetLoadedAssemblies(), includingSelf,
                 includingGenericDefinition);
         }
 

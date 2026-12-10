@@ -8,6 +8,15 @@ namespace VMFramework.Core
 {
     public static class AssemblyUtility
     {
+        public static IReadOnlyList<Assembly> GetLoadedAssemblies()
+        {
+#if UNITY_6000_6_OR_NEWER
+            return UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies();
+#else
+            return AppDomain.CurrentDomain.GetAssemblies();
+#endif
+        }
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static IReadOnlyCollection<string> GetNamespaces(this Assembly assembly)
         {
@@ -24,7 +33,7 @@ namespace VMFramework.Core
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static Assembly GetAssembly(this string assemblyName)
         {
-            var assemblies = AppDomain.CurrentDomain.GetAssemblies();
+            var assemblies = GetLoadedAssemblies();
             return assemblies.FirstOrDefault(assembly =>
                 assembly.GetName().Name == assemblyName);
         }
