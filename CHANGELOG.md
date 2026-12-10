@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.11 - 2026-12-10
+
+- Consolidate ReflectionUtility into a single source declaration while preserving its public extension methods.
+
 ## 1.1.10 - 2026-12-10
 
 - Discover assemblies through Unity's active loading context in Unity 6.6 and later. Older Editors use their existing AppDomain APIs.
